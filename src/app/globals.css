@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.03);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+@keyframes orbDriftA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(32px, -24px) scale(1.12);
+  }
+  66% {
+    transform: translate(-20px, 28px) scale(0.95);
+  }
+}
+
+@keyframes orbDriftB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-36px, -30px) scale(1.15);
+  }
+}
+
+@keyframes streamPulseY {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
+  }
+}
+
+@keyframes streamStreakX {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nodeBeat {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+  }
+  30% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 10px rgba(96, 165, 250, 0.16);
+  }
+  60% {
+    transform: scale(1);
+    box-shadow: 0 0 0 18px rgba(96, 165, 250, 0);
+  }
+}
+
+@keyframes nodeBeatEmerald {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+  30% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0.18);
+  }
+  60% {
+    transform: scale(1);
+    box-shadow: 0 0 0 18px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes ringSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cardFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -12px, 0);
+  }
+}
+
+@keyframes cardFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-8px, 10px, 0);
+  }
+}
+
+@keyframes waveBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0.18);
+  }
+  50% {
+    transform: scaleX(0.92);
+  }
+  100% {
+    transform: scaleX(0.18);
+  }
+}
+
+@keyframes textGradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pipelinePacketX {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(480%);
+    opacity: 0;
+  }
+}
+
+@keyframes borderGlowPulse {
+  0%,
+  100% {
+    box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  50% {
+    box-shadow: 0 24px 60px -15px rgba(56, 189, 248, 0.28),
+      0 0 0 1px rgba(125, 211, 252, 0.34);
+  }
+}
+
+@keyframes borderGlowPulseEmerald {
+  0%,
+  100% {
+    box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  50% {
+    box-shadow: 0 24px 60px -15px rgba(52, 211, 153, 0.26),
+      0 0 0 1px rgba(110, 231, 183, 0.34);
+  }
+}
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navBeam {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 11s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 13s ease-in-out infinite;
+}
+
+.animate-stream-pulse-y {
+  animation: streamPulseY 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-stream-streak-x {
+  animation: streamStreakX 6s linear infinite;
+}
+
+.animate-node-beat {
+  animation: nodeBeat 4.2s ease-in-out infinite;
+}
+
+.animate-node-beat-emerald {
+  animation: nodeBeatEmerald 4.2s ease-in-out infinite;
+}
+
+.animate-ring-spin {
+  animation: ringSpinSlow 24s linear infinite;
+}
+
+.animate-ring-spin-reverse {
+  animation: ringSpinReverse 18s linear infinite;
+}
+
+.animate-card-float-a {
+  animation: cardFloatA 6.5s ease-in-out infinite;
+}
+
+.animate-card-float-b {
+  animation: cardFloatB 7.5s ease-in-out infinite;
+}
+
+.animate-wave-bar {
+  transform-origin: bottom;
+  animation: waveBar 1.3s ease-in-out infinite;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 2.8s ease-in-out infinite;
+}
+
+.animate-progress-fill {
+  transform-origin: left;
+  animation: progressFill 4.5s ease-in-out infinite;
+}
+
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: textGradientFlow 6s ease-in-out infinite;
+}
+
+.animate-pipeline-packet-x {
+  animation: pipelinePacketX 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-border-glow {
+  animation: borderGlowPulse 5.5s ease-in-out infinite;
+}
+
+.animate-border-glow-emerald {
+  animation: borderGlowPulseEmerald 5.5s ease-in-out infinite;
+}
+
+.animate-badge-float {
+  animation: badgeFloat 4.5s ease-in-out infinite;
+}
+
+.animate-slide-down {
+  animation: slideDownFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-nav-beam {
+  animation: navBeam 5.5s ease-in-out infinite;
+}
+
+.animate-card-pop {
+  animation: cardPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-stream-pulse-y,
+  .animate-stream-streak-x,
+  .animate-node-beat,
+  .animate-node-beat-emerald,
+  .animate-ring-spin,
+  .animate-ring-spin-reverse,
+  .animate-card-float-a,
+  .animate-card-float-b,
+  .animate-wave-bar,
+  .animate-shimmer-sweep,
+  .animate-progress-fill,
+  .animate-gradient-shift,
+  .animate-float-slow,
+  .animate-text-gradient,
+  .animate-pipeline-packet-x,
+  .animate-border-glow,
+  .animate-border-glow-emerald,
+  .animate-badge-float,
+  .animate-fade-up,
+  .animate-slide-down,
+  .animate-nav-beam,
+  .animate-card-pop {
+    animation: none !important;
+  }
+}
