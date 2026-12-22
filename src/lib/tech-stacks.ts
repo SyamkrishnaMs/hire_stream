@@ -641,7 +641,7 @@ Return STRICT JSON only:
 
     const rawQuestions = Array.isArray(parsed.questions) ? parsed.questions : [];
     const questions: InterviewQuestionItem[] = rawQuestions
-      .map((item, idx) => {
+      .map((item, idx): InterviewQuestionItem | null => {
         if (!item || typeof item !== "object") return null;
         const q = item as Record<string, unknown>;
         const subTech =
@@ -650,7 +650,7 @@ Return STRICT JSON only:
             : subTechnologies[0] || "General";
         const question = typeof q.question === "string" ? q.question.trim() : "";
         if (!question) return null;
-        const difficulty =
+        const difficulty: InterviewQuestionItem["difficulty"] =
           q.difficulty === "easy" ||
           q.difficulty === "medium" ||
           q.difficulty === "hard"
