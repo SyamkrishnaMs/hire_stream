@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
-import { uploadBufferToCloudinary } from "@/lib/cloudinary";
 import { User } from "@/models/User";
 import {
   getAuthCookieNameForRole,
@@ -10,6 +9,9 @@ import {
   signAuthToken,
   type UserRole,
 } from "@/lib/auth";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const MAX_LIVE_PHOTO_BYTES = 3 * 1024 * 1024;
 const DATA_URL_IMAGE_RE = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/;
@@ -135,6 +137,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      const { uploadBufferToCloudinary } = await import("@/lib/cloudinary");
       const uploadedPhoto = await uploadBufferToCloudinary(photoBuffer, {
         folder: "mock-interview/interviewer-photos",
         publicId: `interviewer_${user._id.toString()}_${Date.now()}`,

@@ -1,22 +1,103 @@
 import { v2 as cloudinary } from "cloudinary";
 
-function ensureCloudinaryConfigured() {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+interface ResolvedCloudinaryCredentials {
+  cloudName: string;
+  apiKey: string;
+  apiSecret: string;
+}
 
-  if (!cloudName || !apiKey || !apiSecret) {
+/**
+ * Reads an environment variable dynamically at runtime so Next.js/Vercel never
+ * inlines an empty build-time value. Trims whitespace and strips accidental
+ * surrounding quotes from copy-pasted Vercel dashboard values.
+ */
+function readRuntimeEnv(name: string): string {
+  const raw = process.env[name];
+  if (typeof raw !== "string") return "";
+  return raw.trim().replace(/^(['"])(.*)\1$/, "$2").trim();
+}
+
+/**
+ * Parses a standard CLOUDINARY_URL (`cloudinary://api_key:api_secret@cloud_name`).
+ */
+function parseCloudinaryUrl(
+  rawUrl: string
+): Partial<ResolvedCloudinaryCredentials> | null {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "cloudinary:") return null;
+    const cloudName = parsed.hostname.trim();
+    const apiKey = decodeURIComponent(parsed.username).trim();
+    const apiSecret = decodeURIComponent(parsed.password).trim();
+    return {
+      cloudName: cloudName || undefined,
+      apiKey: apiKey || undefined,
+      apiSecret: apiSecret || undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function resolveCloudinaryCredentials(): ResolvedCloudinaryCredentials {
+  let cloudName = readRuntimeEnv("CLOUDINARY_CLOUD_NAME");
+  let apiKey = readRuntimeEnv("CLOUDINARY_API_KEY");
+  let apiSecret = readRuntimeEnv("CLOUDINARY_API_SECRET");
+
+  const rawUrl = readRuntimeEnv("CLOUDINARY_URL");
+  if ((!cloudName || !apiKey || !apiSecret) && rawUrl) {
+    const parsed = parseCloudinaryUrl(rawUrl);
+    if (parsed) {
+      cloudName = cloudName || parsed.cloudName || "";
+      apiKey = apiKey || parsed.apiKey || "";
+      apiSecret = apiSecret || parsed.apiSecret || "";
+    }
+  }
+
+  const missingKeys: string[] = [];
+  if (!cloudName) missingKeys.push("CLOUDINARY_CLOUD_NAME");
+  if (!apiKey) missingKeys.push("CLOUDINARY_API_KEY");
+  if (!apiSecret) missingKeys.push("CLOUDINARY_API_SECRET");
+
+  if (missingKeys.length > 0) {
+    const urlStatus = rawUrl
+      ? parseCloudinaryUrl(rawUrl)
+        ? "present (incomplete)"
+        : "present (invalid format)"
+      : "not set";
+    const diagnostics = {
+      missingKeys,
+      cloudinaryUrl: urlStatus,
+      vercelEnv: process.env.VERCEL_ENV || "unknown",
+      nodeEnv: process.env.NODE_ENV || "unknown",
+    };
+    console.error("Cloudinary configuration incomplete:", diagnostics);
     throw new Error(
-      "Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are missing."
+      `Cloudinary credentials (${missingKeys.join(", ")}) are missing at runtime (CLOUDINARY_URL: ${urlStatus}).`
     );
   }
 
-  cloudinary.config({
-    cloud_name: cloudName,
-    api_key: apiKey,
-    api_secret: apiSecret,
-    secure: true,
-  });
+  return { cloudName, apiKey, apiSecret };
+}
+
+function ensureCloudinaryConfigured() {
+  const { cloudName, apiKey, apiSecret } = resolveCloudinaryCredentials();
+  const current = cloudinary.config();
+
+  if (
+    current.cloud_name !== cloudName ||
+    String(current.api_key ?? "") !== apiKey ||
+    current.api_secret !== apiSecret ||
+    current.secure !== true
+  ) {
+    cloudinary.config({
+      cloud_name: cloudName,
+      api_key: apiKey,
+      api_secret: apiSecret,
+      secure: true,
+    });
+  }
 }
 
 export interface CloudinaryUploadResult {
